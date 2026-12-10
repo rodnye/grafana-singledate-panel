@@ -12,7 +12,7 @@ Elige uno de los metodos de instalación que aparecen a continuación
 ```ini
 [plugins]
 allow_loading_unsigned_plugins = rodnye-singledate-panel
-preinstall_sync = rodnye-singledate-panel@1.2.0@https://github.com/rodnye/grafana-singledate-plugin/releases/download/v1.2.0/rodnye-singledate-panel-1.2.0.zip
+preinstall_sync = rodnye-singledate-panel@1.2.0@https://github.com/rodnye/grafana-singledate-panel/releases/download/v1.2.0/rodnye-singledate-panel-1.2.0.zip
 ```
 
 Con Docker Compose, monta el archivo sobre la configuración de la imagen:
@@ -33,7 +33,7 @@ services:
     image: grafana/grafana:latest
     environment:
       GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: rodnye-singledate-panel
-      GF_PLUGINS_PREINSTALL_SYNC: rodnye-singledate-panel@1.2.0@https://github.com/rodnye/grafana-singledate-plugin/releases/download/v1.2.0/rodnye-singledate-panel-1.2.0.zip
+      GF_PLUGINS_PREINSTALL_SYNC: rodnye-singledate-panel@1.2.0@https://github.com/rodnye/grafana-singledate-panel/releases/download/v1.2.0/rodnye-singledate-panel-1.2.0.zip
 ```
 
 Las variables `GF_*` tienen prioridad sobre `grafana.ini`.
@@ -42,7 +42,7 @@ Las variables `GF_*` tienen prioridad sobre `grafana.ini`.
 
 ```bash
 VERSION=1.2.0
-curl -fLO "https://github.com/rodnye/grafana-singledate-plugin/releases/download/v${VERSION}/rodnye-singledate-panel-${VERSION}.zip"
+curl -fLO "https://github.com/rodnye/grafana-singledate-panel/releases/download/v${VERSION}/rodnye-singledate-panel-${VERSION}.zip"
 unzip "rodnye-singledate-panel-${VERSION}.zip" -d /var/lib/grafana/plugins/
 ```
 
