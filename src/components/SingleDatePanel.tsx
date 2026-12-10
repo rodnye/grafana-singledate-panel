@@ -1,9 +1,10 @@
 import React from 'react';
 import { css } from '@emotion/css';
 import { GrafanaTheme2, getTimeZone, PanelProps } from '@grafana/data';
-import { ButtonGroup, DatePickerWithInput, InlineField, ToolbarButton, useStyles2 } from '@grafana/ui';
+import { ButtonGroup, InlineField, ToolbarButton, useStyles2 } from '@grafana/ui';
 
 import { SingleDateOptions } from '../types';
+import { PortalDatePickerWithInput } from './PortalDatePickerWithInput';
 import { DayKey, dayKeyToLocalDate, dayRange, localDateToDayKey, selectedDay, shiftDay, todayKey } from '../utils/day';
 
 type Props = PanelProps<SingleDateOptions>;
@@ -28,10 +29,10 @@ export const SingleDatePanel = ({ id, options, timeRange, timeZone, onChangeTime
   const nextDisabled = options.disableFuture && shiftDay(reference, 1) > today;
 
   const picker = (
-    <DatePickerWithInput
+    <PortalDatePickerWithInput
       value={current ? dayKeyToLocalDate(current) : undefined}
       maxDate={options.disableFuture ? dayKeyToLocalDate(today) : undefined}
-      onChange={(value) => value instanceof Date && select(localDateToDayKey(value))}
+      onChange={(value) => select(localDateToDayKey(value))}
       closeOnSelect
       placeholder="Seleccionar fecha"
       width={18}
