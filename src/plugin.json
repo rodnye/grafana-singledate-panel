@@ -2,12 +2,12 @@
   "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
   "type": "panel",
   "name": "Single Date Picker",
-  "id": "gemellux-singledate-panel",
+  "id": "rodnye-singledate-panel",
   "info": {
     "keywords": ["panel", "date", "time", "picker", "fecha"],
     "description": "Selector de fecha única que fija el rango de tiempo del dashboard a un día completo",
     "author": {
-      "name": "Gemellux"
+      "name": "Rodny Estrada"
     },
     "logos": {
       "small": "img/logo.svg",

@@ -11,7 +11,7 @@ permissions:
   contents: write
 
 env:
-  PLUGIN_ID: gemellux-singledate-panel
+  PLUGIN_ID: rodnye-singledate-panel
 
 jobs:
   release:
