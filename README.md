@@ -24,3 +24,26 @@ npm run e2e          # tests e2e (Playwright), con `npm run server` corriendo
 ```
 
 > Cualquier cambio en `src/plugin.json` requiere reiniciar Grafana.
+
+## Releases
+
+El workflow [`release.yml`](./.github/workflows/release.yml) compila el plugin y publica el contenido de `dist/` como
+release al empujar un tag de versión:
+
+```bash
+git tag v1.0.1
+git push origin v1.0.1
+```
+
+La versión del tag se aplica al `package.json` y al `plugin.json` del build. La release incluye
+`gemellux-singledate-panel-<versión>.zip` (con la carpeta `gemellux-singledate-panel/` dentro) y su `.sha256`.
+
+## Instalación desde una release
+
+```bash
+gh release download v1.0.0 -R rodnye/grafana-singledate-plugin -p '*.zip'
+unzip gemellux-singledate-panel-1.0.0.zip -d /var/lib/grafana/plugins/
+```
+
+El plugin no está firmado: habilítalo con
+`GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=gemellux-singledate-panel` y reinicia Grafana.
