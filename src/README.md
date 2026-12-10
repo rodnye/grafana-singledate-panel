@@ -4,8 +4,7 @@ Panel de Grafana que reemplaza el selector de rango de tiempo por un selector de
 Al elegir una fecha, el rango del dashboard pasa a ser ese día completo (`00:00:00.000` – `23:59:59.999`)
 en la zona horaria del dashboard.
 
-Usa componentes nativos de `@grafana/ui` (`DatePickerWithInput`, `InlineField`, `ButtonGroup`, `ToolbarButton`),
-por lo que respeta el tema claro/oscuro y el estilo de Grafana.
+> Usa componentes nativos de `@grafana/ui`
 
 ## Opciones
 

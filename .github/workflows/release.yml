@@ -1,7 +1,6 @@
 name: Release
 
-# Publica una release al empujar un tag de versión, p. ej.:
-#   git tag v1.0.0 && git push origin v1.0.0
+# example:  git tag v1.0.0 && git push origin v1.0.0
 on:
   push:
     tags:
@@ -44,7 +43,6 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           ZIP="${PLUGIN_ID}-${VERSION}.zip"
-          # Grafana espera una carpeta con el ID del plugin dentro del zip.
           cp -r dist "$PLUGIN_ID"
           zip -qr "$ZIP" "$PLUGIN_ID"
           sha256sum "$ZIP" > "$ZIP.sha256"

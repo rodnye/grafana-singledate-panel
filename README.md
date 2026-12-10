@@ -1,7 +1,53 @@
 # Single Date Picker (`rodnye-singledate-panel`)
 
-Plugin de panel para Grafana (≥ 13.2) que fija el rango de tiempo del dashboard a un único día.
+Plugin de panel para Grafana (≥ 12) que fija el rango de tiempo del dashboard a un único día.
 La documentación de uso está en [src/README.md](./src/README.md).
+
+## Instalación
+
+Elige uno de los metodos de instalación que aparecen a continuación
+
+### Con `grafana.ini`
+
+```ini
+[plugins]
+allow_loading_unsigned_plugins = rodnye-singledate-panel
+preinstall_sync = rodnye-singledate-panel@1.0.0@https://github.com/rodnye/grafana-singledate-plugin/releases/download/v1.0.0/rodnye-singledate-panel-1.0.0.zip
+```
+
+Con Docker Compose, monta el archivo sobre la configuración de la imagen:
+
+```yaml
+services:
+  grafana:
+    image: grafana/grafana:latest
+    volumes:
+      - ./config/grafana.ini:/etc/grafana/grafana.ini:ro
+```
+
+### Con variables de entorno
+
+```yaml
+services:
+  grafana:
+    image: grafana/grafana:latest
+    environment:
+      GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS: rodnye-singledate-panel
+      GF_PLUGINS_PREINSTALL_SYNC: rodnye-singledate-panel@1.0.0@https://github.com/rodnye/grafana-singledate-plugin/releases/download/v1.0.0/rodnye-singledate-panel-1.0.0.zip
+```
+
+Las variables `GF_*` tienen prioridad sobre `grafana.ini`.
+
+### Manual (zip)
+
+```bash
+VERSION=1.0.0
+curl -fLO "https://github.com/rodnye/grafana-singledate-plugin/releases/download/v${VERSION}/rodnye-singledate-panel-${VERSION}.zip"
+unzip "rodnye-singledate-panel-${VERSION}.zip" -d /var/lib/grafana/plugins/
+```
+
+Después habilita el plugin con `allow_loading_unsigned_plugins = rodnye-singledate-panel` en `grafana.ini` (o
+`GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=rodnye-singledate-panel`) y reinicia Grafana.
 
 ## Desarrollo
 
@@ -24,26 +70,3 @@ npm run e2e          # tests e2e (Playwright), con `npm run server` corriendo
 ```
 
 > Cualquier cambio en `src/plugin.json` requiere reiniciar Grafana.
-
-## Releases
-
-El workflow [`release.yml`](./.github/workflows/release.yml) compila el plugin y publica el contenido de `dist/` como
-release al empujar un tag de versión:
-
-```bash
-git tag v1.0.1
-git push origin v1.0.1
-```
-
-La versión del tag se aplica al `package.json` y al `plugin.json` del build. La release incluye
-`rodnye-singledate-panel-<versión>.zip` (con la carpeta `rodnye-singledate-panel/` dentro) y su `.sha256`.
-
-## Instalación desde una release
-
-```bash
-gh release download v2.0.0 -R rodnye/grafana-singledate-plugin -p '*.zip'
-unzip rodnye-singledate-panel-2.0.0.zip -d /var/lib/grafana/plugins/
-```
-
-El plugin no está firmado: habilítalo con
-`GF_PLUGINS_ALLOW_LOADING_UNSIGNED_PLUGINS=rodnye-singledate-panel` y reinicia Grafana.
