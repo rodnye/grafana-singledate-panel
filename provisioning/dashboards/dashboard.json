@@ -1,0 +1,39 @@
+{
+  "uid": "singledate-dev",
+  "title": "Single Date Picker (dev)",
+  "editable": true,
+  "schemaVersion": 41,
+  "timezone": "America/Havana",
+  "time": { "from": "now/d", "to": "now/d" },
+  "timepicker": { "hidden": true },
+  "panels": [
+    {
+      "id": 1,
+      "type": "gemellux-singledate-panel",
+      "title": "",
+      "transparent": true,
+      "gridPos": { "h": 2, "w": 12, "x": 0, "y": 0 },
+      "options": {
+        "label": "Fecha",
+        "showNavigation": true,
+        "showToday": true,
+        "disableFuture": true,
+        "align": "left"
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Serie de prueba (muestra el rango aplicado)",
+      "datasource": { "type": "grafana-testdata-datasource", "uid": "trlxrdZVk" },
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 2 },
+      "targets": [
+        {
+          "refId": "A",
+          "scenarioId": "random_walk",
+          "datasource": { "type": "grafana-testdata-datasource", "uid": "trlxrdZVk" }
+        }
+      ]
+    }
+  ]
+}
