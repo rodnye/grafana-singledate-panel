@@ -56,6 +56,13 @@ describe('SingleDatePanel', () => {
     expect(onChange).toHaveBeenCalledWith(dayRange(shiftDay(today, 1), TZ));
   });
 
+  it('renders the calendar outside the panel so it is not clipped', () => {
+    setup('2026-12-10');
+    fireEvent.click(screen.getByTestId('single-date-input'));
+    const calendar = screen.getByTestId('date-picker');
+    expect(screen.getByTestId('single-date-panel')).not.toContainElement(calendar);
+  });
+
   it('hides optional controls', () => {
     setup('2026-12-10', { showNavigation: false, showToday: false, label: '' });
     expect(screen.queryByText('Hoy')).not.toBeInTheDocument();
