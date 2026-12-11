@@ -3,6 +3,10 @@
 Plugin de panel para Grafana (≥ 12) que fija el rango de tiempo del dashboard a un único día.
 La documentación de uso está en [src/README.md](./src/README.md).
 
+|                                                                  |                                                                  |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| ![Single Date Picker en tema claro](./docs/screenshot-light.png) | ![Single Date Picker en tema oscuro](./docs/screenshot-dark.png) |
+
 ## Instalación
 
 Elige uno de los metodos de instalación que aparecen a continuación
