@@ -5,7 +5,16 @@ import { ButtonGroup, InlineField, ToolbarButton, useStyles2 } from '@grafana/ui
 
 import { SingleDateOptions } from '../types';
 import { PortalDatePickerWithInput } from './PortalDatePickerWithInput';
-import { DayKey, dayKeyToLocalDate, dayRange, localDateToDayKey, selectedDay, shiftDay, todayKey } from '../utils/day';
+import {
+  DayKey,
+  dayKeyAt,
+  dayKeyToLocalDate,
+  dayRange,
+  localDateToDayKey,
+  selectedDay,
+  shiftDay,
+  todayKey,
+} from '../utils/day';
 
 type Props = PanelProps<SingleDateOptions>;
 
@@ -25,12 +34,13 @@ export const SingleDatePanel = ({ id, options, timeRange, timeZone, onChangeTime
     onChangeTimeRange(dayRange(day, tz));
   };
 
-  const reference = current ?? today;
+  // Día mostrado: el del rango si es un día completo; si no, el día en que termina el rango del dashboard.
+  const reference = current ?? dayKeyAt(timeRange.to, tz);
   const nextDisabled = options.disableFuture && shiftDay(reference, 1) > today;
 
   const picker = (
     <PortalDatePickerWithInput
-      value={current ? dayKeyToLocalDate(current) : undefined}
+      value={dayKeyToLocalDate(reference)}
       maxDate={options.disableFuture ? dayKeyToLocalDate(today) : undefined}
       onChange={(value) => select(localDateToDayKey(value))}
       closeOnSelect
